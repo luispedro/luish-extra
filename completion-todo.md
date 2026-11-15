@@ -952,6 +952,8 @@ stand-ins in `tests/bin` were cut from.
   0.41.0's)
 - [x] `mplayer`: MPlayer 1.5+svn38681 (Debian's; the options used most, from its manual page, checked against
   `-list-options`); drivers, filters, codecs and demuxers from `mplayer -NAME help`
+- [x] `mencoder`: MEncoder 1.5+svn38681 (Debian's; the options it shares with mplayer, by `-list-options`, and its
+  general encoding options); encoders and formats from `mencoder -NAME help`, codecs and demuxers from mplayer's
 - [x] `gimp`: GIMP 3.0.4 (from its source, `app/main.c`), and 2.10.36 (Ubuntu's), which lacks `--quit`
 - [x] `inkscape`: Inkscape 1.4.2 (from its source and manual page; 1.2.2, Ubuntu's, has `--pdf-page` where 1.4 has
   `--pages`); actions from `inkscape --action-list`

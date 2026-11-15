@@ -1,0 +1,87 @@
+load 0
+=== options
+--- mencoder -o
+-o 	the output file
+-oac 	the audio encoder (copy: copy the stream)
+-of 	the container format (default: avi)
+-ofps 	the frame rate of the output
+-ovc 	the video encoder (copy: copy the stream)
+-overlapsub 	allow subtitles to overlap
+--- mencoder -no
+-noaspect 	ignore the movie's aspect ratio
+-noass 	don't render subtitles with libass
+-noautoexpand 	don't add the expand filter for subtitles
+-noautosub 	don't load subtitle files that aren't named
+-nocache 	don't use a cache
+-noconfig 	don't read the configuration files (all, gui, system, user)
+-noembeddedfonts 	don't use the fonts embedded in Matroska files
+-noencodedups 	write duplicate frames as empty frames
+-noextbased 	don't choose the demuxer by the extension
+-nofontconfig 	don't find fonts with fontconfig
+-noidx 	don't rebuild the index
+-noodml 	don't write an OpenDML index for AVIs over 1 GB
+-noskip 	don't skip frames
+-noskiplimit 	skip any number of frames
+-noslices 	draw the video whole, not in bands
+-nosound 	no audio
+-nosub 	don't show subtitles from the file
+-novideo 	no video
+--- mencoder -vo
+-vobsub 	VOBsub subtitles (FILE.idx and FILE.sub, without the extension)
+-vobsubid 	the VOBsub subtitle stream (0 to 31)
+-vobsubout 	write the subtitles to VOBsub files (BASENAME.idx and BASENAME.sub)
+-vobsuboutid 	the language of -vobsubout (a two-letter code)
+-vobsuboutindex 	the index of the subtitles in -vobsubout
+--- mencoder -vf
+-vf 	the video filters (,-separated)
+-vf-add 	add video filters at the end
+-vf-clr 	remove all video filters
+-vf-del 	remove video filters by their indexes
+-vf-pre 	add video filters at the start
+-vfm 	the video codec families, in order (,-separated)
+=== values
+--- mencoder -ovc 
+copy 	frame copy, without re-encoding. Doesn't work with filters.
+frameno 	special audio-only file for 3-pass encoding, see DOCS.
+lavc 	libavcodec codecs - best quality!
+libdv 	DV encoding with libdv v0.9.5
+nuv 	nuppel video
+raw 	uncompressed video. Use fourcc option to set format explicitly.
+x264 	H.264 encoding
+xvid 	XviD encoding
+--- mencoder -oac mp
+mp3lame 	cbr/abr/vbr MP3 using libmp3lame
+--- mencoder -of 
+avi 	Microsoft Audio/Video Interleaved
+lavf 	FFmpeg libavformat muxers
+mpeg 	MPEG-1/2 system stream format
+rawaudio 	(audio only, one stream only) raw stream, no muxing
+rawvideo 	(video only, one stream only) raw stream, no muxing
+--- mencoder -vf h
+harddup 	resubmit duplicate frames for encoding
+--- mencoder -vf-add scale=640:-2,h
+scale=640:-2,harddup 	resubmit duplicate frames for encoding
+--- mencoder -vc ffh
+ffh264 	FFmpeg H.264
+ffhevc 	FFmpeg HEVC / H.265
+--- mencoder -demuxer m
+mf 	mf demuxer (multiframe?, pictures demuxer)
+mkv 	Matroska demuxer
+--- mencoder -profile 
+h264 	
+xvid 	MPEG-4 ASP
+--- mencoder -o m
+movie.mkv 
+movie.srt 
+--- mencoder -passlogfile m
+movie.mkv 
+movie.srt 
+=== arguments
+--- mencoder movie.mkv -ovc copy -oac copy -o out.avi m
+movie.mkv 
+movie.srt 
+=== without mencoder
+--- mencoder -ovc 
+--- mencoder m
+movie.mkv 
+movie.srt 

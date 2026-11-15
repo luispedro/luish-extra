@@ -1,0 +1,58 @@
+#!/bin/sh
+# Stand-in for mencoder in the tests: what MEncoder 1.5+svn38681 (Debian's) prints for -NAME help, cut short. Its
+# banner comes first, on a line of its own (none for -vf help). The other lists it prints only as it opens a file, so
+# the completer asks mplayer for them.
+case "$*" in
+"-ovc help")
+    cat <<'OUT'
+MPlayer 1.5+svn38681-1 (Debian)
+Available codecs:
+   copy     - frame copy, without re-encoding. Doesn't work with filters.
+   frameno  - special audio-only file for 3-pass encoding, see DOCS.
+   raw      - uncompressed video. Use fourcc option to set format explicitly.
+   nuv      - nuppel video
+   lavc     - libavcodec codecs - best quality!
+   libdv    - DV encoding with libdv v0.9.5
+   xvid     - XviD encoding
+   x264     - H.264 encoding
+
+OUT
+    ;;
+"-oac help")
+    cat <<'OUT'
+MPlayer 1.5+svn38681-1 (Debian)
+Available codecs:
+   copy     - frame copy, without re-encoding (useful for AC3)
+   pcm      - uncompressed PCM audio
+   mp3lame  - cbr/abr/vbr MP3 using libmp3lame
+   lavc     - FFmpeg audio encoder (MP2, AC3, ...)
+   twolame  - Twolame MP2 audio encoder
+
+OUT
+    ;;
+"-of help")
+    cat <<'OUT'
+MPlayer 1.5+svn38681-1 (Debian)
+Available output formats:
+   avi      - Microsoft Audio/Video Interleaved
+   mpeg     - MPEG-1/2 system stream format
+   lavf     - FFmpeg libavformat muxers
+   rawvideo - (video only, one stream only) raw stream, no muxing
+   rawaudio - (audio only, one stream only) raw stream, no muxing
+
+OUT
+    ;;
+"-vf help")
+    cat <<'OUT'
+Available video filters:
+  rectangle      : draw rectangle
+  bmovl          : Read bitmaps from a FIFO and display them in window
+  crop           : cropping
+  expand         : expanding & osd
+  harddup        : resubmit duplicate frames for encoding
+  scale          : software scaling
+  stereo3d       : stereoscopic 3d view
+
+OUT
+    ;;
+esac

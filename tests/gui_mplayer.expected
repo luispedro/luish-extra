@@ -27,7 +27,7 @@ load 0
 -subwidth 	the subtitles' width (10 to 100)
 --- mplayer -nos
 -noslices 	draw the video whole, not in bands
--nosound 	play no audio
+-nosound 	no audio
 -nostop-xscreensaver 	don't turn off the screensaver while playing
 -nosub 	don't show subtitles from the file
 === values
