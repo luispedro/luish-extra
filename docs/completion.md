@@ -209,7 +209,7 @@ ViennaRNA tools, `meme`, `fimo` and the other MEME suite tools, `homer`, `macs2`
   (compiler directives), `nbstripout`, Sphinx (`sphinx-build`, with builders for `-b`; `sphinx-apidoc`,
   `sphinx-quickstart`)
 - **Compilers and runtimes**: `gfortran`, `nvcc`, `rustc`, `node`, OpenJDK (`java`, `javac`, `jar`, `keytool`),
-  `ruby`, `gem`
+  `ruby`, `gem`, `elm` (the packages of Elm's registry, and their versions for `elm diff`)
 - **Build tools**: `just` (the recipes of the justfile), `pkg-config` (packages from `pkg-config --list-all`),
   `ccache`, `sccache`, `bazel`, `scons`, `doxygen`, `protoc`
 - **C and C++ tools**: `clang-format`, `clang-tidy` (checks from `clang-tidy --list-checks`), `clangd`, `cppcheck`

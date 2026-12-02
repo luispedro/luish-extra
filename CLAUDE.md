@@ -42,15 +42,17 @@ apptainer and singularity (Cobra bridge) and nf-core (Click bridge).
 `completion/dev`: `kinds.rhai` (pytest's tests in a file and markers; poetry's groups, extras, dependencies, locked
 packages, scripts and sources from `pyproject.toml` and `poetry.lock`; `~/.pypirc`; ruff's rules and settings; bat's
 languages and themes; claude's agents and codex's profiles; tox's environments, with generative names expanded, and
-labels, from the first of tox.ini, setup.cfg, pyproject.toml and tox.toml that has tox's configuration, in the
-current directory or a parent; pipx's environments in its home, and their apps and injected packages from each
-`pipx_metadata.json`), `python.rhai` (twine), `tools.rhai` (fzf, bat and batcat), `agents.rhai` (opencode, a table:
-yargs help, and a start-up of most of a second), `dynamic.rhai` (ruff, codex and
+labels, from the first of tox.ini, setup.cfg, pyproject.toml and tox.toml that has tox's configuration, in the current
+directory or a parent; pipx's environments in its home, and their apps and injected packages from each
+`pipx_metadata.json`), `python.rhai` (twine), `tools.rhai` (fzf, bat and batcat), `elm.rhai` (elm, with kinds of its
+own: the packages of Elm's registry, `$ELM_HOME/0.19.1/packages/registry.dat`, which is Haskell's binary encoding, read
+from the escaped bytes that `fs::read_file` gives, and their versions; the packages downloaded if there is no registry),
+`agents.rhai` (opencode, a table: yargs help, and a start-up of most of a second), `dynamic.rhai` (ruff, codex and
 claude, from their `-h` like mmseqs; claude is Commander, whose help `commander()` puts in clap's shape before std's
-`help_spec` reads it: wrapped descriptions joined, `stop|kill <id>` as `stop, kill`, `(choices: ...)` as
-`[possible values: ...]`) and the generated `pytest.rhai`, `mypy.rhai`, `poetry.rhai`, `envs.rhai` (virtualenv, tox,
-pipx), `lint.rhai` (pylint, flake8, autopep8, with pylint's messages, the codes of pycodestyle, pyflakes and mccabe,
-and autopep8's fixes) and `pytools.rhai` (coverage, cython, cythonize, with Cython's compiler directives).
+`help_spec` reads it: wrapped descriptions joined, `stop|kill <id>` as `stop, kill`, `(choices: ...)` as `[possible
+values: ...]`) and the generated `pytest.rhai`, `mypy.rhai`, `poetry.rhai`, `envs.rhai` (virtualenv, tox, pipx),
+`lint.rhai` (pylint, flake8, autopep8, with pylint's messages, the codes of pycodestyle, pyflakes and mccabe, and
+autopep8's fixes) and `pytools.rhai` (coverage, cython, cythonize, with Cython's compiler directives).
 `completion/system`: `kinds.rhai` (borg locations and compression specs, FUSE mount points from `/proc/mounts`),
 `tools.rhai` (fusermount, fusermount3), the
 generated `borg.rhai` and `annex.rhai`, the completer of git-annex, which completes itself (optparse-applicative's

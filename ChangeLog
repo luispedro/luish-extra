@@ -1,4 +1,6 @@
 Unreleased
+    * dev: elm, with the packages of Elm's registry (elm install) and
+      their versions (elm diff), and .elm files for elm make
     * gui: mplayer and mencoder, with the drivers, filters, codecs and
       demuxers of the installed MPlayer (-vo, -ao, -vf, -af, -vc, -ac,
       -demuxer, ...), mencoder's encoders and formats (-ovc, -oac, -of)

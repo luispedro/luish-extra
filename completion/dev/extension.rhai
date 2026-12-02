@@ -28,6 +28,7 @@ for m in [
     // Coding agents whose help is irregular or slow (opencode).
     ["agents", ["opencode"]],
     ["tools", ["fzf", "bat", "batcat"]],
+    ["elm", ["elm"]],
 ] {
     for cmd in m[1] {
         module_of[cmd] = m[0];

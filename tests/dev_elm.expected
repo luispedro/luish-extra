@@ -1,0 +1,104 @@
+load 0
+--- elm 
+bump 	bump the package's version number by its API changes
+diff 	show the API changes between versions of a package
+init 	start an Elm project (an elm.json file)
+install 	fetch a package from package.elm-lang.org for the project
+make 	compile Elm code into JS or HTML
+publish 	publish the package on package.elm-lang.org
+reactor 	start a local server that compiles Elm files when they are opened
+repl 	open an interactive programming session
+--- elm m
+make 	compile Elm code into JS or HTML
+--- elm --
+--help 	show help
+--version 	show the version
+--- elm make --
+--debug 	turn on the time-travelling debugger
+--docs=	generate a JSON file of documentation for a package
+--help 	show help
+--optimize 	turn on optimizations to make code smaller and faster
+--output=	the name of the resulting JS or HTML file (/dev/null for none)
+--report=	the format of error messages (json)
+--- elm make 
+docs/
+elmhome/
+pkg/
+src/
+--- elm make src/
+src/Main.elm 
+src/Page/
+--- elm make --report=
+--report=json 
+--- elm make --docs=
+--docs=docs.json 
+--docs=docs/
+--docs=elmhome/
+--docs=pkg/
+--docs=src/
+--- elm make --output 
+dev_elm.sh 
+docs.json 
+docs/
+elm-stuff/
+elmhome/
+pkg/
+src/
+--- elm reactor --
+--help 	show help
+--port=	the port of the server (default: 8000)
+--- elm repl --
+--help 	show help
+--interpreter=	path to an alternate JS interpreter, like node or nodejs
+--no-colors 	turn off the colors in the REPL
+--- elm install 
+elm-community/list-extra 	8.7.0
+elm/core 	1.0.5
+elm/html 	1.0.0
+elm/http 	2.0.0
+someone/big 	300.0.200
+--- elm install elm/h
+elm/html 	1.0.0
+elm/http 	2.0.0
+--- elm install elm-
+elm-community/list-extra 	8.7.0
+--- elm install elm/core 
+--- elm diff 
+elm-community/list-extra 	8.7.0
+elm/core 	1.0.5
+elm/html 	1.0.0
+elm/http 	2.0.0
+someone/big 	300.0.200
+--- elm diff elm/core 
+1.0.0 
+1.0.4 
+1.0.5 
+--- elm diff elm/core 1.0.4 
+1.0.0 
+1.0.4 
+1.0.5 
+--- elm diff elm/core 1.0.4 1.0.5 
+--- elm diff someone/big 
+1.200.0 
+300.0.200 
+--- elm diff 1.0.0 
+=== a package's project (elm/http)
+--- elm diff 
+1.0.0 
+2.0.0 
+elm-community/list-extra 	8.7.0
+elm/core 	1.0.5
+elm/html 	1.0.0
+elm/http 	2.0.0
+someone/big 	300.0.200
+--- elm diff 1.0.0 
+1.0.0 
+2.0.0 
+--- elm diff 1.0.0 2.0.0 
+=== no registry: the packages downloaded
+--- elm install 
+elm/core 	1.0.5
+elm/json 	1.1.3
+--- elm diff elm/core 
+1.0.4 
+1.0.5 

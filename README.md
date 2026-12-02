@@ -18,7 +18,7 @@ in its header, `pytest tests/test_x.py::` the tests in that file, and `ruff chec
 <!-- docs/supported.md includes the parts between the comments "supported N" and "/supported N", so links there
 must work from docs/ too. scripts/counts.py prints the table, and CI checks it. -->
 <!-- supported 1 -->
-322 commands are completed so far, by 284 tools (a tool can bring several commands: BLAST+ is `blastn`, `blastp`,
+323 commands are completed so far, by 285 tools (a tool can bring several commands: BLAST+ is `blastn`, `blastp`,
 `makeblastdb` and 16 others):
 
 | Plugin    | Commands | Tools done / listed |
@@ -26,11 +26,11 @@ must work from docs/ too. scripts/counts.py prints the table, and CI checks it. 
 | `bio`     |      183 |           174 / 772 |
 | `science` |       42 |             26 / 68 |
 | `gui`     |       51 |             42 / 42 |
-| `dev`     |       21 |             18 / 88 |
+| `dev`     |       22 |             19 / 89 |
 | `system`  |        4 |               3 / 4 |
 | `media`   |       14 |             14 / 22 |
 | `hpc`     |        7 |              7 / 14 |
-| **Total** |  **322** |      **284 / 1010** |
+| **Total** |  **323** |      **285 / 1011** |
 
 Commands are completed by the name you type, not the name of their Bioconda package (`STAR`, not `star`;
 `featureCounts`, not `subread`). Commands that std's `completion` plugin already covers (`rg`, `fd`, `jq`, `uv`, `pixi`,
@@ -177,7 +177,8 @@ environments (`-e`, generative names such as `py3{11-13}` expanded) and labels c
 Done: `pytest` (with the options of pytest-xdist and pytest-cov), `ruff`, `mypy` (its error codes, and the inverses of
 its flags), `poetry`, `twine`, `virtualenv`, `tox`, `pipx`, `coverage`, `pylint` (its messages, by symbol or ID, and
 extensions), `flake8` (the codes of pycodestyle, pyflakes and mccabe), `autopep8` (its fixes), `cython` and `cythonize`
-(compiler directives for `-X`); `claude`, `codex`, `opencode`; `fzf`, `bat` (and `batcat`).
+(compiler directives for `-X`); `elm` (the packages of Elm's registry for `elm install`, and their versions for `elm
+diff`); `claude`, `codex`, `opencode`; `fzf`, `bat` (and `batcat`).
 
 ## `system`
 

@@ -1028,6 +1028,7 @@ of the output the test stand-in in `tests/bin` was cut from.
 - [ ] `keytool`
 - [ ] `ruby`
 - [ ] `gem`
+- [x] `elm`: Elm 0.19.1 (packages and their versions read from Elm's registry, `$ELM_HOME/0.19.1/packages/registry.dat`)
 - [ ] `just`
 - [ ] `pkg-config`
 - [ ] `ccache`
