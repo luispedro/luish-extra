@@ -1,4 +1,7 @@
 Unreleased
+    * science: unpigz, and pigz's files are the compressed ones when
+      decompressing, testing or listing (unpigz, -d, -t, -l), with the
+      suffix of -S
     * dev: elm, with the packages of Elm's registry (elm install) and
       their versions (elm diff), and .elm files for elm make
     * gui: mplayer and mencoder, with the drivers, filters, codecs and

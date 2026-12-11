@@ -19,7 +19,7 @@ for m in [
     ["quarto", ["quarto"]],
     ["jupyter", ["jupyter", "ipython", "ipython3", "jupyter-lab", "jupyter-notebook", "jupyter-nbconvert",
                  "jupyter-execute", "jupyter-console", "jupyter-server", "jupyter-trust", "jupyter-kernelspec"]],
-    ["tools", ["duckdb", "datamash", "pigz", "gnuplot", "Rscript", "R"]],
+    ["tools", ["duckdb", "datamash", "pigz", "unpigz", "gnuplot", "Rscript", "R"]],
     ["aria2", ["aria2c"]],
     ["parallel", ["parallel"]],
     ["miller", ["mlr"]],

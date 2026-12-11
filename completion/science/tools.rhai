@@ -1,4 +1,4 @@
-// Small tools, from their `--help` (duckdb 1.5.6, datamash 1.9, pigz 2.8, gnuplot 6.0 patchlevel 5,
+// Small tools, from their `--help` (duckdb 1.5.6, datamash 1.9, pigz and unpigz 2.8, gnuplot 6.0 patchlevel 5,
 // R and Rscript 4.6.1). Written by hand: their help formats have nothing in common.
 
 // This plugin's `MODULE:NAME` (a kind or sub_spec) by the module's path, whatever the source is called.
@@ -140,6 +140,8 @@ fn pigz() {
             "-I": "none", "--iterations": "none", "-J": "none", "--maxsplits": "none", "-p": "none",
             "--processes": "none", "-S": [".gz", ".zz", ".zip"], "--suffix": [".gz", ".zz", ".zip"],
         },
+        // Compressed files when decompressing (unpigz, -d), testing or listing, else any.
+        args: [k("pigz_files")],
     }
 }
 
@@ -231,7 +233,7 @@ fn spec(cmd) {
     switch cmd {
         "duckdb" => duckdb(),
         "datamash" => datamash(),
-        "pigz" => pigz(),
+        "pigz" | "unpigz" => pigz(),
         "gnuplot" => gnuplot(),
         "Rscript" => rscript(),
         "R" => r(),

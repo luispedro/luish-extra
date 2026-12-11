@@ -1,4 +1,4 @@
-# Small tools: duckdb, datamash, pigz, gnuplot, R and Rscript, aria2c and GNU parallel.
+# Small tools: duckdb, datamash, pigz and unpigz, gnuplot, R and Rscript, aria2c and GNU parallel.
 __luish_internal plugin load "$EXTRA/completion/science"
 echo "load $?"
 c() {
@@ -10,6 +10,8 @@ touch bin/zzcmd
 chmod +x bin/zzcmd
 PATH=$PWD/bin:$PATH
 touch model.duckdb data.tsv plot.gp analysis.R run.r seeds.torrent list.meta4 notes.txt archive.tar
+mkdir z
+touch z/archive.tar z/archive.tar.gz z/reads.fq.gz z/table.zz z/bundle.zip z/dump.bak
 echo "=== duckdb"
 c 'duckdb -'
 c 'duckdb -cs'
@@ -26,6 +28,16 @@ c 'pigz -'
 c 'pigz --su'
 c 'pigz -S '
 c 'pigz arch'
+c 'pigz z/'
+c 'pigz -d z/'
+c 'pigz -kdc z/'
+c 'pigz --list z/'
+c 'pigz -p 4 -t z/'
+c 'pigz -S .bak -d z/'
+c 'pigz -dS.bak z/'
+c 'pigz -- -d z/'
+c 'unpigz z/'
+c 'unpigz -'
 echo "=== gnuplot"
 c 'gnuplot -'
 c 'gnuplot -c '

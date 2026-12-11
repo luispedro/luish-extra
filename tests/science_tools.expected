@@ -54,6 +54,7 @@ plot.gp
 run.r 
 science_tools.sh 
 seeds.torrent 
+z/
 --- duckdb mo
 model.duckdb 
 === datamash
@@ -166,6 +167,7 @@ plot.gp
 run.r 
 science_tools.sh 
 seeds.torrent 
+z/
 --- datamash -t 
 === pigz
 --- pigz -
@@ -212,6 +214,93 @@ seeds.torrent
 .zz 
 --- pigz arch
 archive.tar 
+--- pigz z/
+z/archive.tar 
+z/archive.tar.gz 
+z/bundle.zip 
+z/dump.bak 
+z/reads.fq.gz 
+z/table.zz 
+--- pigz -d z/
+z/archive.tar.gz 
+z/bundle.zip 
+z/reads.fq.gz 
+z/table.zz 
+--- pigz -kdc z/
+z/archive.tar.gz 
+z/bundle.zip 
+z/reads.fq.gz 
+z/table.zz 
+--- pigz --list z/
+z/archive.tar.gz 
+z/bundle.zip 
+z/reads.fq.gz 
+z/table.zz 
+--- pigz -p 4 -t z/
+z/archive.tar.gz 
+z/bundle.zip 
+z/reads.fq.gz 
+z/table.zz 
+--- pigz -S .bak -d z/
+z/archive.tar.gz 
+z/bundle.zip 
+z/dump.bak 
+z/reads.fq.gz 
+z/table.zz 
+--- pigz -dS.bak z/
+z/archive.tar.gz 
+z/bundle.zip 
+z/dump.bak 
+z/reads.fq.gz 
+z/table.zz 
+--- pigz -- -d z/
+z/archive.tar 
+z/archive.tar.gz 
+z/bundle.zip 
+z/dump.bak 
+z/reads.fq.gz 
+z/table.zz 
+--- unpigz z/
+z/archive.tar.gz 
+z/bundle.zip 
+z/reads.fq.gz 
+z/table.zz 
+--- unpigz -
+--best 	compression level 9
+--fast 	compression level 1
+-0 	compression level 0 (-1 to -9, -11 are the others)
+-A 	use NAME as the name for any --zip entry from stdin
+-C 	put TEXT in the gzip or zip header
+-F 	do iterations first, before block split for -11
+-H 	use only Huffman coding for compression
+-I 	number of iterations for -11 optimization
+-J 	maximum number of split blocks for -11
+-K 	compress to PKWare zip (.zip) single entry format
+-L 	display the pigz license and quit
+-M 	store or restore mod time
+-N 	store or restore file name and mod time
+-O 	do not split into smaller blocks for -11
+-R 	input-determined block locations for rsync
+-S 	use SUFFIX instead of .gz (for compression)
+-U 	use run-length encoding for compression
+-V 	show the version of pigz
+-Y 	force output file write to permanent storage
+-b 	set compression block size to KB kilobytes
+-c 	write all processed output to stdout (won't delete)
+-d 	decompress the compressed input
+-f 	force overwrite, compress .gz, links, and to terminal
+-h 	display a help screen and quit
+-i 	compress blocks independently for damage recovery
+-k 	do not delete original file after processing
+-l 	list the contents of the compressed input
+-m 	do not store or restore mod time
+-n 	do not store or restore file name or mod time
+-p 	allow up to N compression threads
+-q 	print no messages, even on error
+-r 	process the contents of all subdirectories
+-t 	test the integrity of the compressed input
+-v 	provide more verbose output
+-z 	compress to zlib (.zz) instead of gzip format
 === gnuplot
 --- gnuplot -
 -V 	show the version
@@ -224,6 +313,7 @@ archive.tar
 --- gnuplot -c 
 bin/
 plot.gp 
+z/
 --- gnuplot pl
 plot.gp 
 === R and Rscript
@@ -231,6 +321,7 @@ plot.gp
 analysis.R 
 bin/
 run.r 
+z/
 --- Rscript --v
 --vanilla 	combine --no-save, --no-restore, --no-site-file, --no-init-file and --no-environ
 --verbose 	print information on progress
@@ -301,6 +392,7 @@ notice
 warn 
 --- aria2c --dir 
 bin/
+z/
 --- aria2c -o 
 analysis.R 
 archive.tar 
@@ -313,6 +405,7 @@ plot.gp
 run.r 
 science_tools.sh 
 seeds.torrent 
+z/
 --- aria2c --max-overall
 --max-overall-download-limit=	set max overall download speed in bytes/sec
 --max-overall-upload-limit=	set max overall upload speed in bytes/sec
@@ -325,9 +418,11 @@ seeds.torrent
 --- aria2c -T 
 bin/
 seeds.torrent 
+z/
 --- aria2c -M 
 bin/
 list.meta4 
+z/
 --- aria2c se
 seeds.torrent 
 === parallel
@@ -346,6 +441,7 @@ plot.gp
 run.r 
 science_tools.sh 
 seeds.torrent 
+z/
 --- parallel --halt 
 never 
 now,done=1 
@@ -364,6 +460,7 @@ plot.gp
 run.r 
 science_tools.sh 
 seeds.torrent 
+z/
 --- parallel --keeporder
 --- parallel --keep
 --keep-order 	keep the same order as the input
@@ -389,3 +486,4 @@ plot.gp
 run.r 
 science_tools.sh 
 seeds.torrent 
+z/

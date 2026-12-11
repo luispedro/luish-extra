@@ -18,19 +18,19 @@ in its header, `pytest tests/test_x.py::` the tests in that file, and `ruff chec
 <!-- docs/supported.md includes the parts between the comments "supported N" and "/supported N", so links there
 must work from docs/ too. scripts/counts.py prints the table, and CI checks it. -->
 <!-- supported 1 -->
-323 commands are completed so far, by 285 tools (a tool can bring several commands: BLAST+ is `blastn`, `blastp`,
+324 commands are completed so far, by 285 tools (a tool can bring several commands: BLAST+ is `blastn`, `blastp`,
 `makeblastdb` and 16 others):
 
 | Plugin    | Commands | Tools done / listed |
 |-----------|---------:|--------------------:|
-| `bio`     |      183 |           174 / 772 |
-| `science` |       42 |             26 / 68 |
+| `bio`     |      183 |           174 / 771 |
+| `science` |       43 |             26 / 68 |
 | `gui`     |       51 |             42 / 42 |
 | `dev`     |       22 |             19 / 89 |
 | `system`  |        4 |               3 / 4 |
 | `media`   |       14 |             14 / 22 |
 | `hpc`     |        7 |              7 / 14 |
-| **Total** |  **323** |      **285 / 1011** |
+| **Total** |  **324** |      **285 / 1010** |
 
 Commands are completed by the name you type, not the name of their Bioconda package (`STAR`, not `star`;
 `featureCounts`, not `subread`). Commands that std's `completion` plugin already covers (`rg`, `fd`, `jq`, `uv`, `pixi`,
@@ -137,7 +137,7 @@ commands of `xsv` and `qsv` and their options (read from their `-h`), the `jupyt
 
 Done: `jug`, `snakemake`, `nextflow`, `nf-core`, `nf-test`, `cwltool`; `quarto`, `pandoc`, `latexmk`, `pdflatex`,
 `xelatex`, `lualatex`, `bibtex`; `ipython`, `jupyter`, `Rscript` and `R`; `gnuplot`, `datamash`; `mlr`, `xsv`, `qsv`,
-`duckdb`; `parallel`, `aria2c`, `pigz`, `apptainer` (Cobra; `singularity` is registered the same way, but was not run),
+`duckdb`; `parallel`, `aria2c`, `pigz` and `unpigz`, `apptainer` (Cobra; `singularity` is registered the same way, but was not run),
 `aws`.
 
 ## `gui`

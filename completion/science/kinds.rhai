@@ -386,6 +386,43 @@ fn parallel_args(cur) {
     ()
 }
 
+// pigz's files: those it decompresses (its suffixes, and that of `-S`) for unpigz and after -d, -t or -l, else any.
+fn pigz_files(cur, words) {
+    let suffixes = [".gz", "-gz", ".tgz", ".z", "-z", "_z", ".Z", ".zz", "-zz", ".zip", ".ZIP"];
+    let unpack = words[0] == "unpigz";
+    let i = 1;
+    while i < words.len() - 1 {
+        let w = words[i];
+        if w == "--" {
+            break;
+        }
+        if w in ["--decompress", "--test", "--list"] {
+            unpack = true;
+        } else if w in ["-S", "--suffix"] && i + 1 < words.len() - 1 {
+            suffixes.push(words[i + 1]);
+        } else if w.starts_with("--suffix=") {
+            suffixes.push(w.sub_string(9));
+        } else if w.starts_with("-") && !w.starts_with("--") {
+            // A cluster of short options (`-dc`); the rest of the word after one that takes a value is its value.
+            for j in 1..w.len() {
+                let c = w.sub_string(j, 1);
+                if c in ["d", "t", "l"] {
+                    unpack = true;
+                } else if c in ["A", "b", "C", "I", "J", "p", "S"] {
+                    if c == "S" && j + 1 < w.len() {
+                        suffixes.push(w.sub_string(j + 1));
+                    } else if c == "S" && i + 1 < words.len() - 1 {
+                        suffixes.push(words[i + 1]);
+                    }
+                    break;
+                }
+            }
+        }
+        i += 1;
+    }
+    if unpack { lib_files::with_suffix(cur, suffixes) } else { () }
+}
+
 // The names Miller has for separators (`--ifs semicolon`), asked of the installed mlr.
 fn miller_separator() {
     let out = [];
@@ -435,6 +472,7 @@ fn kind(name, cur, words) {
         "metalink" => lib_files::with_suffix(cur, [".metalink", ".meta4"]),
         "datamash_operations" => datamash_operations(),
         "parallel_args" => parallel_args(cur),
+        "pigz_files" => pigz_files(cur, words),
         "duckdb_database" => lib_files::with_suffix(cur, [".duckdb", ".db", ".ddb", ".wal"]),
         "gnuplot_script" => lib_files::with_suffix(cur, [".gp", ".gnuplot", ".plt", ".gpi"]),
         "r_script" => lib_files::with_suffix(cur, [".R", ".r"]),

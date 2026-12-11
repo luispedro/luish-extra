@@ -71,7 +71,7 @@ the rest of the `ucsc-*` packages
 `flexbar`, `fastx_*` (fastx_toolkit), `bbduk.sh` and the other BBMap tools, `seqkit`, `seqtk`, `csvtk`, `seqfu`,
 `seqmagick`, `bioawk`, `filtlong`, `chopper`, `nanoq`, `rasusa`, `NanoPlot`, `NanoFilt`, `NanoStat`, `porechop`,
 `fastq_screen` (fastq-screen), `fastq-dl`, `kmc`, `jellyfish`, `meryl`, `khmer`, `pear`, `flash`, `sickle`,
-`lighter`, `pigz`, `pixz`, `taxonkit`, `sga`, `kat`, `genomescope2`, `smudgeplot`, `nanocomp`, `pycoqc`, `toulligqc`,
+`lighter`, `pixz`, `taxonkit`, `sga`, `kat`, `genomescope2`, `smudgeplot`, `nanocomp`, `pycoqc`, `toulligqc`,
 `pomoxis`
 
 ### Assembly, annotation and polishing
@@ -182,7 +182,7 @@ ViennaRNA tools, `meme`, `fimo` and the other MEME suite tools, `homer`, `macs2`
 - **Data formats**: netCDF (`ncdump`, `nccopy`, `ncgen`), HDF5 (`h5dump`, `h5ls`, `h5diff`, `h5repack`), ecCodes
   (`grib_ls`, `grib_dump`, `grib_copy`)
 - **Chemistry and molecular modelling**: `gromacs` (`gmx`), `autodock-vina`, AmberTools (`tleap`, `cpptraj`, `pmemd`), `namd`, `lmp`
-- **General command-line utilities that Bioconda ships**: `parallel`, `aria2c`, `pigz`, `singularity` / `apptainer`,
+- **General command-line utilities that Bioconda ships**: `parallel`, `aria2c`, `pigz` / `unpigz`, `singularity` / `apptainer`,
   `aws` (awscli)
 
 ## `gui`: desktop programs

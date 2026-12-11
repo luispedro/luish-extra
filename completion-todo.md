@@ -323,7 +323,6 @@ them in the same way. A tick with `(Cobra)` means the program answers with its s
 - [ ] `flash`
 - [ ] `sickle`
 - [ ] `lighter`
-- [ ] `pigz`
 - [ ] `pixz`
 - [x] `taxonkit`: taxonkit 0.20.0 (Cobra)
 - [ ] `sga`
@@ -923,7 +922,7 @@ stand-ins in `tests/bin` were cut from.
 - [ ] `lmp`
 - [x] `parallel`: GNU parallel 20260922
 - [x] `aria2c`: aria2 1.37.0
-- [x] `pigz`: pigz 2.8
+- [x] `pigz`, `unpigz`: pigz 2.8
 - [x] `apptainer` (Cobra): apptainer 1.5.4, 10 ms
 - [ ] `singularity` (Cobra): registered on the same bridge as `apptainer`, but not run: it is not in conda-forge
 - [x] `aws`: AWS CLI 2.36.47, through its `aws_completer` (50 ms)
