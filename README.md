@@ -18,7 +18,7 @@ in its header, `pytest tests/test_x.py::` the tests in that file, and `ruff chec
 <!-- docs/supported.md includes the parts between the comments "supported N" and "/supported N", so links there
 must work from docs/ too. scripts/counts.py prints the table, and CI checks it. -->
 <!-- supported 1 -->
-324 commands are completed so far, by 285 tools (a tool can bring several commands: BLAST+ is `blastn`, `blastp`,
+325 commands are completed so far, by 286 tools (a tool can bring several commands: BLAST+ is `blastn`, `blastp`,
 `makeblastdb` and 16 others):
 
 | Plugin    | Commands | Tools done / listed |
@@ -27,10 +27,10 @@ must work from docs/ too. scripts/counts.py prints the table, and CI checks it. 
 | `science` |       43 |             26 / 68 |
 | `gui`     |       51 |             42 / 42 |
 | `dev`     |       22 |             19 / 89 |
-| `system`  |        4 |               3 / 4 |
+| `system`  |        5 |               4 / 5 |
 | `media`   |       14 |             14 / 22 |
 | `hpc`     |        7 |              7 / 14 |
-| **Total** |  **324** |      **285 / 1010** |
+| **Total** |  **325** |      **286 / 1011** |
 
 Commands are completed by the name you type, not the name of their Bioconda package (`STAR`, not `star`;
 `featureCounts`, not `subread`). Commands that std's `completion` plugin already covers (`rg`, `fd`, `jq`, `uv`, `pixi`,
@@ -100,6 +100,7 @@ Some programs know their own completions, and are asked rather than described he
   `complete-click PROG` if you accept the wait.
 - Go programs built with Cobra (`seqkit`, `csvtk`, `taxonkit`, `apptainer`) go through std's Cobra bridge.
 - `aws` is asked through its own `aws_completer`.
+- `git-annex` and `syncthing` complete themselves with their own protocols (what their bash completion uses).
 
 If such a program isn't installed, or doesn't answer, Tab offers filenames.
 
@@ -184,7 +185,8 @@ diff`); `claude`, `codex`, `opencode`; `fzf`, `bat` (and `batcat`).
 
 Done: `borg` (repositories, and `::ARCHIVE` with `BORG_REPO`; compression specs), `fusermount` and `fusermount3` (the
 FUSE mount points, for `-u`), `git-annex` and `git annex` (which completes itself: its commands, options, remotes and
-backends).
+backends), `syncthing` (which completes itself too: its commands and options, with their values, and the folders,
+devices and settings of the running syncthing for `syncthing cli config`).
 
 ## `media`
 

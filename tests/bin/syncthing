@@ -1,0 +1,302 @@
+#!/bin/sh
+# Stand-in for syncthing in the tests: the real answers of syncthing 2.2.0 (conda-forge), cut short. kongplete's
+# protocol: with COMP_LINE set, the candidates for its last word, one per line. `syncthing cli config ...` is
+# urfave/cli's, whose help lists the configuration of the running syncthing (in the format of 1.29.5's, with
+# made-up folders and devices).
+if [ -n "$COMP_LINE" ]; then
+    case "$COMP_LINE" in
+    "syncthing ") printf '%s\n' upgrade version serve cli browser paths debug install-completions decrypt device-id generate ;;
+    "syncthing de") printf '%s\n' device-id decrypt debug ;;
+    "syncthing -") printf '%s\n' --help --config --data -H --version -h -C -D --home ;;
+    "syncthing serve --log") printf '%s\n' --log-level --log-format-timestamp --log-format-level-syslog --log-file --log-max-old-files --log-max-size --log-format-level-string ;;
+    "syncthing -H dd serve --no-") printf '%s\n' --no-restart --no-browser --no-port-probing --no-upgrade ;;
+    "syncthing cli ") printf '%s\n' show debug operations errors config - ;;
+    "syncthing cli debug ") printf '%s\n' file profile ;;
+    esac
+    exit 0
+fi
+case "$*" in
+"-h")
+    cat <<'OUT'
+Usage: syncthing <command> [flags]
+
+Flags:
+  -h, --help           Show context-sensitive help.
+  -C, --config=PATH    Set configuration directory (config and keys)
+                       ($STCONFDIR)
+  -D, --data=PATH      Set data directory (database and logs) ($STDATADIR)
+  -H, --home=PATH      Set configuration and data directory ($STHOMEDIR)
+      --version        Show current version, then exit
+
+Commands:
+  serve                  Run Syncthing (default)
+  cli                    Command line interface for Syncthing
+  browser                Open GUI in browser, then exit
+  decrypt                Decrypt or verify an encrypted folder
+  device-id              Show device ID, then exit
+  generate               Generate key and config, then exit
+  paths                  Show configuration paths, then exit
+  upgrade                Perform or check for upgrade, then exit
+  version                Show current version, then exit
+  debug                  Various debugging commands
+  install-completions    Print commands to install shell completions
+
+Run "syncthing <command> --help" for more information on a command.
+OUT
+    ;;
+"serve -h")
+    cat <<'OUT'
+Usage: syncthing serve [flags]
+
+Run Syncthing (default)
+
+Flags:
+  -h, --help                      Show context-sensitive help.
+  -C, --config=PATH               Set configuration directory (config and keys)
+                                  ($STCONFDIR)
+  -D, --data=PATH                 Set data directory (database and logs)
+                                  ($STDATADIR)
+  -H, --home=PATH                 Set configuration and data directory
+                                  ($STHOMEDIR)
+      --version                   Show current version, then exit
+
+      --allow-newer-config        Allow loading newer than current config
+                                  version ($STALLOWNEWERCONFIG)
+      --audit                     Write events to audit file ($STAUDIT)
+      --auditfile=PATH            Specify audit file (use "-" for stdout,
+                                  "--" for stderr) ($STAUDITFILE)
+      --db-maintenance-interval=8h
+                                  Database maintenance interval; set to
+                                  zero to disable periodic maintenance
+                                  ($STDBMAINTENANCEINTERVAL)
+      --db-delete-retention-interval=10920h
+                                  Database deleted item retention interval
+                                  ($STDBDELETERETENTIONINTERVAL)
+      --gui-address=URL           Override GUI address (e.g.
+                                  "http://192.0.2.42:8443") ($STGUIADDRESS)
+      --gui-apikey=API-KEY        Override GUI API key ($STGUIAPIKEY)
+      --log-file=PATH             Log file name (see below) ($STLOGFILE)
+      --log-level=INFO            Log level for all packages
+                                  (DEBUG,INFO,WARN,ERROR) ($STLOGLEVEL)
+      --log-max-old-files=N       Number of old files to keep (zero to keep only
+                                  current) ($STLOGMAXOLDFILES)
+      --log-max-size=BYTES        Maximum size of any file (zero to disable log
+                                  rotation) ($STLOGMAXSIZE)
+      --log-format-timestamp="2006-01-02 15:04:05"
+                                  Format for timestamp, set to empty to disable
+                                  timestamps ($STLOGFORMATTIMESTAMP)
+      --[no-]log-format-level-string
+                                  Whether to include level string in log line
+                                  ($STLOGFORMATLEVELSTRING)
+      --[no-]log-format-level-syslog
+                                  Whether to include level as syslog prefix in
+                                  log line ($STLOGFORMATLEVELSYSLOG)
+      --no-browser                Do not start browser ($STNOBROWSER)
+      --no-port-probing           Don't try to find free ports for GUI
+                                  and listen addresses on first startup
+                                  ($STNOPORTPROBING)
+      --no-restart                Do not restart Syncthing when exiting
+                                  due to API/GUI command, upgrade, or crash
+                                  ($STNORESTART)
+      --no-upgrade                Disable automatic upgrades ($STNOUPGRADE)
+OUT
+    ;;
+"decrypt -h")
+    cat <<'OUT'
+Usage: syncthing decrypt <path> [flags]
+
+Decrypt or verify an encrypted folder
+
+Arguments:
+  <path>    Path to encrypted folder
+
+Flags:
+  -h, --help                Show context-sensitive help.
+  -C, --config=PATH         Set configuration directory (config and keys)
+                            ($STCONFDIR)
+  -D, --data=PATH           Set data directory (database and logs) ($STDATADIR)
+  -H, --home=PATH           Set configuration and data directory ($STHOMEDIR)
+      --version             Show current version, then exit
+
+      --to=PATH             Destination directory, when decrypting
+      --verify-only         Don't write decrypted files to disk (but verify
+                            plaintext hashes)
+      --password=STRING     Folder password for decryption / verification
+                            ($FOLDER_PASSWORD)
+      --folder-id=STRING    Folder ID of the encrypted folder, if it cannot be
+                            determined automatically
+      --continue            Continue processing next file in case of error,
+                            instead of aborting
+      --verbose             Show verbose progress information
+      --token-path=PATH     Path to the token file within the folder (used to
+                            determine folder ID)
+OUT
+    ;;
+"cli -h")
+    cat <<'OUT'
+Usage: syncthing cli <command> [flags]
+
+Command line interface for Syncthing
+
+Flags:
+  -h, --help                  Show context-sensitive help.
+  -C, --config=PATH           Set configuration directory (config and keys)
+                              ($STCONFDIR)
+  -D, --data=PATH             Set data directory (database and logs)
+                              ($STDATADIR)
+  -H, --home=PATH             Set configuration and data directory ($STHOMEDIR)
+      --version               Show current version, then exit
+
+      --gui-address=STRING    ($STGUIADDRESS)
+      --gui-apikey=STRING     ($STGUIAPIKEY)
+
+Commands:
+  cli show          Show command group
+  cli debug         Debug command group
+  cli operations    Operation command group
+  cli errors        Error command group
+  cli config        Configuration modification command group
+  cli -             Read commands from stdin
+OUT
+    ;;
+"cli debug -h")
+    cat <<'OUT'
+Usage: syncthing cli debug <command> [flags]
+
+Debug command group
+
+Flags:
+  -h, --help                  Show context-sensitive help.
+  -C, --config=PATH           Set configuration directory (config and keys)
+                              ($STCONFDIR)
+  -D, --data=PATH             Set data directory (database and logs)
+                              ($STDATADIR)
+  -H, --home=PATH             Set configuration and data directory ($STHOMEDIR)
+      --version               Show current version, then exit
+
+      --gui-address=STRING    ($STGUIADDRESS)
+      --gui-apikey=STRING     ($STGUIAPIKEY)
+
+Commands:
+  cli debug file       Show information about a file (or directory/symlink)
+  cli debug profile    Save a profile to help figuring out what Syncthing does
+OUT
+    ;;
+"cli debug file -h")
+    cat <<'OUT'
+Usage: syncthing cli debug file <folder-id> <path>
+
+Show information about a file (or directory/symlink)
+
+Arguments:
+  <folder-id>
+  <path>
+
+Flags:
+  -h, --help                  Show context-sensitive help.
+  -C, --config=PATH           Set configuration directory (config and keys)
+                              ($STCONFDIR)
+  -D, --data=PATH             Set data directory (database and logs)
+                              ($STDATADIR)
+  -H, --home=PATH             Set configuration and data directory ($STHOMEDIR)
+      --version               Show current version, then exit
+
+      --gui-address=STRING    ($STGUIADDRESS)
+      --gui-apikey=STRING     ($STGUIAPIKEY)
+OUT
+    ;;
+"cli debug profile -h")
+    cat <<'OUT'
+Usage: syncthing cli debug profile <type>
+
+Save a profile to help figuring out what Syncthing does
+
+Arguments:
+  <type>    cpu | heap
+
+Flags:
+  -h, --help                  Show context-sensitive help.
+  -C, --config=PATH           Set configuration directory (config and keys)
+                              ($STCONFDIR)
+  -D, --data=PATH             Set data directory (database and logs)
+                              ($STDATADIR)
+  -H, --home=PATH             Set configuration and data directory ($STHOMEDIR)
+      --version               Show current version, then exit
+
+      --gui-address=STRING    ($STGUIADDRESS)
+      --gui-apikey=STRING     ($STGUIAPIKEY)
+OUT
+    ;;
+"cli "*"config -h")
+    cat <<'OUT'
+NAME:
+   syncthing - A new cli application
+
+USAGE:
+   syncthing  command [command options] [arguments...]
+
+AUTHOR:
+   The Syncthing Authors
+
+COMMANDS:
+
+   ACTIONS:
+     dump-json  Dump item as json
+
+   PROPERTIES:
+     version          
+     folders          
+     devices          
+     gui              
+     options          
+
+OPTIONS:
+   --help, -h  show help
+   
+OUT
+    ;;
+"cli "*"config folders -h")
+    cat <<'OUT'
+NAME:
+   syncthing folders - 
+
+USAGE:
+   syncthing folders command [command options] [arguments...]
+
+COMMANDS:
+
+   ACTIONS:
+     list      List item keys in the collection
+     add       Add a new item to collection
+     add-json  Add a new item to collection deserialised from JSON
+
+   ITEMS:
+     default  
+     photos   
+
+OPTIONS:
+   --help, -h  show help
+   
+OUT
+    ;;
+"cli config folders photos label -h")
+    cat <<'OUT'
+NAME:
+   syncthing folders photos label - 
+
+USAGE:
+   syncthing folders photos label command [command options] [arguments...]
+
+COMMANDS:
+
+   ACTIONS:
+     get  Get the value
+     set  Set the value
+
+OPTIONS:
+   --help, -h  show help
+   
+OUT
+    ;;
+esac
+exit 0

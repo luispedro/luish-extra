@@ -58,11 +58,18 @@ autopep8's fixes) and `pytools.rhai` (coverage, cython, cythonize, with Cython's
 generated `borg.rhai` and `annex.rhai`, the completer of git-annex, which completes itself (optparse-applicative's
 `--bash-completion-index`, as its bash completion does; `tests/bin/git-annex` stands in for it); std's git completer
 hands `git annex` over to it (a git command that is a program of its own, `git-CMD` in `PATH`, goes to that program's
-completer). `completion/gui`: `kinds.rhai` (LibreOffice's filters and file types, read from the `.xcd` files of its
-registry, found by following the `soffice` link in `PATH`; CUPS's printers; kate's sessions; GIMP's session files; the
-object IDs of the SVG files on the line and the actions of `inkscape --action-list`; OBS's profiles, scene
-collections and scenes; Firefox's, Thunderbird's and Chrome's profiles; VS Code's extensions and profiles; Krita's
-workspaces and sessions; Artemis's `-D` properties; xrandr's outputs and modes, gsettings's schemas, keys and values,
+completer), and `syncthing.rhai`, the completer of syncthing, which completes itself too (kongplete's protocol:
+`COMP_LINE` in the environment, as `syncthing install-completions` sets up for bash; used only if the root help lists
+`install-completions`, since an older syncthing would start running instead), with what its kong `-h` adds:
+descriptions, which options take a value (`--home=PATH`: directories if the description says so; the choices that a
+description lists) and the arguments (`<folder-id>`: the configuration's folders); `syncthing cli config` is a tree of
+urfave/cli commands, read level by level from their help, which lists the running syncthing's configuration (under
+`timeout 3`, kept 30 s); `tests/bin/syncthing` stands in for 2.2.0. `completion/gui`: `kinds.rhai` (LibreOffice's
+filters and file types, read from the `.xcd` files of its registry, found by following the `soffice` link in `PATH`;
+CUPS's printers; kate's sessions; GIMP's session files; the object IDs of the SVG files on the line and the actions of
+`inkscape --action-list`; OBS's profiles, scene collections and scenes; Firefox's, Thunderbird's and Chrome's profiles;
+VS Code's extensions and profiles; Krita's workspaces and sessions; Artemis's `-D` properties; xrandr's outputs and
+modes, gsettings's schemas, keys and values,
 dconf's paths and wmctrl's windows), `qt.rhai` (the options of every KDE program, from QCommandLineParser and Qt),
 `browsers.rhai` (firefox, thunderbird, chromium, google-chrome), `documents.rhai` (libreoffice, soffice, evince, okular,
 zathura, xdg-open), `editors.rhai` (code, with a completer of its own and its clap subcommands read through extra-lib's

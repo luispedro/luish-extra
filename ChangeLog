@@ -1,4 +1,10 @@
 Unreleased
+    * system: syncthing, which completes itself (as syncthing
+      install-completions sets up for bash), with the descriptions of
+      its help, the values of options (directories, files, the levels of
+      --log-level) and the arguments of commands (folder IDs); syncthing
+      cli config completes the folders, devices and settings of the
+      running syncthing's configuration
     * science: unpigz, and pigz's files are the compressed ones when
       decompressing, testing or listing (unpigz, -d, -t, -l), with the
       suffix of -S

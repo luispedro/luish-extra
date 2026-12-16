@@ -1,0 +1,99 @@
+load 0
+--- syncthing 
+browser 	Open GUI in browser, then exit
+cli 	Command line interface for Syncthing
+debug 	Various debugging commands
+decrypt 	Decrypt or verify an encrypted folder
+device-id 	Show device ID, then exit
+generate 	Generate key and config, then exit
+install-completions 	Print commands to install shell completions
+paths 	Show configuration paths, then exit
+serve 	Run Syncthing (default)
+upgrade 	Perform or check for upgrade, then exit
+version 	Show current version, then exit
+--- syncthing de
+debug 	Various debugging commands
+decrypt 	Decrypt or verify an encrypted folder
+device-id 	Show device ID, then exit
+--- syncthing -
+--config 	Set configuration directory (config and keys)
+--data 	Set data directory (database and logs)
+--help 	Show context-sensitive help.
+--home 	Set configuration and data directory
+--version 	Show current version, then exit
+-C 	Set configuration directory (config and keys)
+-D 	Set data directory (database and logs)
+-H 	Set configuration and data directory
+-h 	Show context-sensitive help.
+--- syncthing -H d
+dd/
+--- syncthing --home=d
+--home=dd/
+--- syncthing serve --log
+--log-file 	Log file name (see below)
+--log-format-level-string 	Whether to include level string in log line
+--log-format-level-syslog 	Whether to include level as syslog prefix in log line
+--log-format-timestamp 	Format for timestamp, set to empty to disable timestamps
+--log-level 	Log level for all packages (DEBUG,INFO,WARN,ERROR)
+--log-max-old-files 	Number of old files to keep (zero to keep only current)
+--log-max-size 	Maximum size of any file (zero to disable log rotation)
+--- syncthing serve --log-level 
+DEBUG 
+ERROR 
+INFO 
+WARN 
+--- syncthing serve --log-level=W
+--log-level=WARN 
+--- syncthing serve --log-file a
+afile 
+--- syncthing serve --log-file=a
+--log-file=afile 
+--- syncthing serve --gui-address 
+--- syncthing -H dd serve --no-
+--no-browser 	Do not start browser
+--no-port-probing 	Don't try to find free ports for GUI and listen addresses on first startup
+--no-restart 	Do not restart Syncthing when exiting due to API/GUI command, upgrade, or crash
+--no-upgrade 	Disable automatic upgrades
+--- syncthing cli 
+- 	Read commands from stdin
+config 	Configuration modification command group
+debug 	Debug command group
+errors 	Error command group
+operations 	Operation command group
+show 	Show command group
+--- syncthing cli debug 
+file 	Show information about a file (or directory/symlink)
+profile 	Save a profile to help figuring out what Syncthing does
+--- syncthing cli debug profile 
+cpu 
+heap 
+--- syncthing cli debug file 
+default 
+photos 
+--- syncthing cli --gui-address http://127.0.0.1:8384 debug file 
+default 
+photos 
+--- syncthing decrypt 
+dd/
+--- syncthing decrypt --to d
+dd/
+--- syncthing cli config 
+devices 
+dump-json 	Dump item as json
+folders 
+gui 
+options 
+version 
+--- syncthing cli config fo
+folders 
+--- syncthing cli config folders 
+add 	Add a new item to collection
+add-json 	Add a new item to collection deserialised from JSON
+default 
+list 	List item keys in the collection
+photos 
+--- syncthing cli config folders photos label 
+get 	Get the value
+set 	Set the value
+--- syncthing cli config folders photos label set 
+--- syncthing cli config folders -

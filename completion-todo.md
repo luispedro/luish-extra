@@ -1085,6 +1085,8 @@ of the output the test stand-in in `tests/bin` was cut from.
 - [ ] `7zz` (also `7z`, p7zip's)
 - [x] `git-annex`: git-annex 10.20241202 (completes itself, with optparse-applicative's protocol; also `git annex`,
   which std's git completer hands over)
+- [x] `syncthing`: syncthing 2.2.0 and 1.29.5 (completes itself, with kongplete's protocol; its help gives the
+  descriptions, values and arguments, and `cli config` lists the running syncthing's configuration)
 
 ## `media`: audio, video and images
 

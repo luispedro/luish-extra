@@ -236,6 +236,8 @@ ViennaRNA tools, `meme`, `fimo` and the other MEME suite tools, `homer`, `macs2`
 - **Archives**: `7zz` / `7z` (7-Zip, p7zip)
 - **Version control**: `git-annex` (completed by git-annex itself; also `git annex`, which std's git completer hands
   over)
+- **File synchronisation**: `syncthing` (completed by syncthing itself, with the descriptions, option values and
+  arguments of its help; the configuration of the running syncthing for `syncthing cli config`)
 
 ## `media`: audio, video and images
 
